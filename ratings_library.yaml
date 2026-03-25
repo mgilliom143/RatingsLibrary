@@ -1,0 +1,105 @@
+version: '4'
+components:
+  RC0402FR-0710KL:
+    type: resistor
+    rated_voltage: 50
+    rated_power: 0.0625
+    rated_temp_max: 155
+    rated_temp_min: -55
+  GRM155R71C104KA88D:
+    type: capacitor_ceramic
+    rated_voltage: 16
+    rated_temp_max: 125
+    rated_temp_min: -55
+patterns:
+- pattern: ^GRM155
+  type: capacitor_ceramic
+  rated_temp_max: 125
+  rated_temp_min: -55
+- pattern: ^GRM188
+  type: capacitor_ceramic
+  rated_temp_max: 125
+  rated_temp_min: -55
+- pattern: ^GRM21
+  type: capacitor_ceramic
+  rated_temp_max: 125
+  rated_temp_min: -55
+- pattern: ^CL05
+  type: capacitor_ceramic
+  rated_temp_max: 125
+  rated_temp_min: -55
+- pattern: ^CL10
+  type: capacitor_ceramic
+  rated_temp_max: 125
+  rated_temp_min: -55
+families:
+- manufacturer: YAGEO
+  series_name: RC_L
+  comp_type: resistor
+  base_part_number: RC0603FR-0712KL
+  segments:
+  - start: 2
+    end: 6
+    name: Package
+    datatype: Specify Options
+    options:
+    - '0402'
+    - '0603'
+    - 0805
+    - '1206'
+  - start: 6
+    end: 7
+    name: Tolerance
+    datatype: Specify Options
+    options:
+    - B
+    - D
+    - F
+    - J
+  - start: 7
+    end: 8
+    name: Packaging
+    datatype: Specify Options
+    options:
+    - R
+    - K
+    - S
+  - start: 9
+    end: 11
+    name: Taping Reel
+    datatype: Specify Options
+    options:
+    - '07'
+    - '10'
+    - '13'
+  - start: 11
+    end: 14
+    name: Value
+    datatype: Value Selector
+    value_mode: rkm_notation
+    min_length: 2
+    max_length: 4
+  rating_configs:
+    rated_power:
+      mode: Package
+      option_values:
+        '0402': 0.0625
+        '0603': 0.1
+        0805: 0.125
+        '1206': 0.25
+    rated_voltage:
+      mode: Package
+      option_values:
+        '0402': 50.0
+        '0603': 75.0
+        0805: 150.0
+        '1206': 200.0
+    rated_temp_min:
+      mode: fixed
+      value: -55.0
+    max_power_temp:
+      mode: fixed
+      value: 70.0
+    rated_temp_max:
+      mode: fixed
+      value: 155.0
